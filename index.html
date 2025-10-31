@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Interactive Web App — Pro Edition (Vibrant Warm)</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='48' fill='%23ff6b35'/%3E%3Ctext x='50' y='58' font-size='46' text-anchor='middle' fill='white' font-family='Arial'%3E★%3C/text%3E%3C/svg%3E" />
+</head>
+<body>
+  <header class="header">
+    <div class="container header-row">
+      <div class="brand-row">
+        <div class="logo" aria-hidden="true">AP</div>
+        <div class="brand">
+          <h1>ApexPlanet</h1>
+          <p class="sub">Frontend — Pro Demo</p>
+        </div>
+      </div>
+      <nav class="nav">
+        <a href="#intro">Home</a>
+        <a href="#contact">Contact</a>
+        <a href="#todo">To‑Do</a>
+      </nav>
+      <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+    </div>
+  </header>
+
+  <main class="container main">
+    <section id="intro" class="hero card">
+      <div class="hero-left">
+        <h2 class="headline">Polished Frontend Practice — <span>Vibrant Warm</span></h2>
+        <p class="lead">Professional UI/UX — contact form with animations, and an advanced to‑do app with persistence, editing, filters and polished interactions.</p>
+        <div class="hero-cta">
+          <a href="#contact" class="btn primary">Contact Us</a>
+          <a href="#todo" class="btn outline">Open To‑Do</a>
+        </div>
+
+        <div class="features">
+          <div><strong>LocalStorage</strong> persistence</div>
+          <div><strong>Edit tasks</strong> & filters</div>
+          <div><strong>Animated</strong> submit + success modal</div>
+        </div>
+      </div>
+      <div class="hero-right" aria-hidden="true">
+        <!-- decorative illustration -->
+        <svg viewBox="0 0 300 220" xmlns="http://www.w3.org/2000/svg" role="img">
+          <defs>
+            <linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#ffb88c"/><stop offset="1" stop-color="#ff6b35"/></linearGradient>
+          </defs>
+          <rect x="8" y="12" width="284" height="196" rx="20" fill="url(#g)" opacity="0.95"/>
+          <circle cx="240" cy="50" r="26" fill="#fff" opacity="0.12"/>
+          <rect x="32" y="48" width="180" height="14" rx="8" fill="#fff" opacity="0.18"/>
+          <rect x="32" y="80" width="230" height="12" rx="8" fill="#fff" opacity="0.12"/>
+        </svg>
+      </div>
+    </section>
+
+    <section id="contact" class="card contact-card">
+      <div class="card-header"><h3>Contact Form</h3><p>Animated validation + success modal</p></div>
+      <form id="contactForm" class="form" novalidate>
+        <div class="row">
+          <div class="field">
+            <label for="name">Full name</label>
+            <input id="name" name="name" type="text" placeholder="Jane Doe" required>
+            <small class="error" id="error-name"></small>
+          </div>
+          <div class="field">
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email" placeholder="you@domain.com" required>
+            <small class="error" id="error-email"></small>
+          </div>
+        </div>
+        <div class="field">
+          <label for="message">Message</label>
+          <textarea id="message" name="message" rows="5" placeholder="Describe your project..." required></textarea>
+          <small class="error" id="error-message"></small>
+        </div>
+
+        <div class="form-actions">
+          <button class="btn primary" type="submit" id="sendBtn">
+            <span class="btn-text">Send Message</span>
+            <span class="loader" aria-hidden="true"></span>
+          </button>
+          <button class="btn outline" type="reset">Reset</button>
+        </div>
+      </form>
+    </section>
+
+    <section id="todo" class="card todo-card">
+      <div class="card-header">
+        <h3>Pro To‑Do</h3>
+        <div class="controls">
+          <div class="filters">
+            <button data-filter="all" class="filter active">All</button>
+            <button data-filter="active" class="filter">Active</button>
+            <button data-filter="completed" class="filter">Completed</button>
+          </div>
+          <div class="extra-actions">
+            <button id="markAll" class="btn small outline">Mark all</button>
+            <button id="clearCompleted" class="btn small outline">Clear completed</button>
+          </div>
+        </div>
+      </div>
+
+      <form id="todoForm" class="todo-form" aria-label="Add task">
+        <input id="todoInput" type="text" placeholder="Add a new task and press Enter" required>
+        <button class="btn primary" type="submit">Add</button>
+      </form>
+
+      <div class="progress-wrap" aria-hidden="true">
+        <div id="progressBar" class="progress-bar"><div class="progress-fill" style="width:0%"></div></div>
+        <div class="counts"><span id="countDone">0</span> / <span id="countTotal">0</span> done</div>
+      </div>
+
+      <ul id="todoList" class="todo-list" aria-live="polite"></ul>
+
+      <div class="todo-footer">
+        <div class="left"><span id="countRemaining">0</span> tasks remaining</div>
+        <div class="right"><button id="clearAll" class="btn small outline">Clear all</button></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Success Modal -->
+  <div id="successModal" class="modal" role="dialog" aria-hidden="true">
+    <div class="modal-card">
+      <svg class="check" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="25" fill="none"/><path d="M14 27 l8 8 16-20" fill="none"/></svg>
+      <h4>Message Sent</h4>
+      <p>Thanks — your message was sent successfully. We'll get back to you soon.</p>
+      <button class="btn primary" id="closeModal">Close</button>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="container">
+      <p>Pro Edition · Vibrant Warm · Built for portfolio showcase</p>
+      <p><a href="#" id="downloadLink">Download ZIP</a></p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
